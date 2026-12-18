@@ -1,5 +1,5 @@
 context:
-  version: "1.0.0"
+  version: "1.1.0"
 
 package:
   name: crush
@@ -7,7 +7,7 @@ package:
 
 source:
   - url: https://github.com/charmbracelet/crush/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: c0acae1d1870bd524064de36ffad45f0c82e0dbab25a93949b2da75f7a8aadef
+    sha256: 99a2e89e2aaa12e1161c87952a3139ba77311cfa4a11b13c2d3d9bfaf24a8ad4
     target_directory: src
   - url: https://raw.githubusercontent.com/golang/freetype/master/LICENSE
     sha256: d3ba056adc2b7909e95681deaae397fb37c97ed491a920f491214f07b62c41d0
