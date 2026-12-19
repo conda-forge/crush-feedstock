@@ -20,7 +20,7 @@ source:
     target_directory: chroma_license
 
 build:
-  number: 0
+  number: 1
   script:
     - cd src
     - go-licenses save . --save_path ../library_licenses --ignore github.com/golang/freetype --ignore github.com/segmentio/asm --ignore github.com/alecthomas/chroma
@@ -32,7 +32,13 @@ build:
         - $PREFIX/bin/crush completion zsh > $PREFIX/share/zsh/site-functions/_crush
         - $PREFIX/bin/crush completion bash > $PREFIX/share/bash-completion/completions/crush
         - $PREFIX/bin/crush completion fish > $PREFIX/share/fish/vendor_completions.d/crush.fish
-      else: go build -v -o %LIBRARY_BIN%\crush.exe -ldflags="-s -X=github.com/charmbracelet/crush/internal/version.Version=${{ version }}"
+        # Keep the caller's Conda environment when launched via pixi global.
+        - mkdir -p "${PREFIX}/etc/pixi/crush"
+        - touch "${PREFIX}/etc/pixi/crush/global-ignore-conda-prefix"
+      else:
+        - go build -v -o %LIBRARY_BIN%\crush.exe -ldflags="-s -X=github.com/charmbracelet/crush/internal/version.Version=${{ version }}"
+        - if not exist "%PREFIX%\etc\pixi\crush" mkdir "%PREFIX%\etc\pixi\crush"
+        - type nul > "%PREFIX%\etc\pixi\crush\global-ignore-conda-prefix"
 requirements:
   build:
     - ${{ compiler("go-nocgo") }}
@@ -48,6 +54,7 @@ tests:
       bin:
         - crush
       files:
+        - etc/pixi/crush/global-ignore-conda-prefix
         - if: unix
           then:
             - share/bash-completion/completions/crush
