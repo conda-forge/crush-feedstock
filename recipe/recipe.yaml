@@ -1,5 +1,5 @@
 context:
-  version: "1.1.0"
+  version: "1.2.0"
 
 package:
   name: crush
@@ -7,7 +7,7 @@ package:
 
 source:
   - url: https://github.com/charmbracelet/crush/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: 99a2e89e2aaa12e1161c87952a3139ba77311cfa4a11b13c2d3d9bfaf24a8ad4
+    sha256: de14f081c98e051fbc3b4e22fabc4d436315287626ebdeae70e645d721c7b52f
     target_directory: src
   - url: https://raw.githubusercontent.com/golang/freetype/master/LICENSE
     sha256: d3ba056adc2b7909e95681deaae397fb37c97ed491a920f491214f07b62c41d0
@@ -20,7 +20,7 @@ source:
     target_directory: chroma_license
 
 build:
-  number: 1
+  number: 0
   script:
     - cd src
     - go-licenses save . --save_path ../library_licenses --ignore github.com/golang/freetype --ignore github.com/segmentio/asm --ignore github.com/alecthomas/chroma
